@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: #ffffff;
+  --background-soft: #f7f8ff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --border: rgba(36, 45, 80, 0.12);
+  --text-primary: #070b24;
+  --text-secondary: #4d5675;
+  --text-muted: #7b84a0;
+  --primary: #4237ff;
+  --primary-soft: #6a5cff;
+  --primary-glow: rgba(66, 55, 255, 0.22);
+  --blue-glow: rgba(65, 132, 255, 0.22);
+  --violet-glow: rgba(135, 96, 255, 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background: transparent;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(135deg, #4237ff 0%, #6a5cff 50%, #4184ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #4237ff 0%, #6a5cff 100%);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(36, 45, 80, 0.12);
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16;
+  }
+
+  .container-main {
+    @apply max-w-[1320px] mx-auto w-full;
+  }
+
+  .label-text {
+    @apply text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-primary;
+  }
+
+  .hero-heading {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] font-heading font-bold leading-[1.05] tracking-tight;
+  }
+
+  .page-heading {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold leading-[1.1] tracking-tight;
+  }
+
+  .section-heading {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-heading font-semibold leading-[1.15] tracking-tight;
+  }
+
+  .body-text {
+    @apply text-sm sm:text-base lg:text-lg text-text-secondary leading-relaxed;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card-hover hover:border-primary/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary to-primary-soft text-white font-medium rounded-button text-sm sm:text-base shadow-button-glow hover:shadow-glow-md hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white text-primary font-medium rounded-button text-sm sm:text-base border border-border hover:border-primary/40 hover:shadow-glow-sm transition-all duration-300;
+  }
+
+  .glow-blob {
+    @apply absolute rounded-full blur-[100px] opacity-30 pointer-events-none;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-text-secondary hover:text-primary transition-colors duration-200;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-300 ease-out;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .nav-link-active {
+    @apply text-primary;
+  }
+
+  .nav-link-active::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-pause {
+    animation-play-state: paused;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f8ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(66, 55, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(66, 55, 255, 0.5);
+}
+
+
+/* Additional responsive utilities */
+@layer utilities {
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6;
+  }
+
+  .responsive-flex {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  .text-responsive-sm {
+    @apply text-xs sm:text-sm;
+  }
+
+  .text-responsive-base {
+    @apply text-sm sm:text-base;
+  }
+
+  .text-responsive-lg {
+    @apply text-base sm:text-lg lg:text-xl;
+  }
+
+  .p-responsive {
+    @apply p-4 sm:p-6 lg:p-8;
+  }
+
+  .gap-responsive {
+    @apply gap-3 sm:gap-4 lg:gap-6;
+  }
+}
+
+/* Mobile touch improvements */
+@media (hover: none) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: 0 4px 24px rgba(36, 45, 80, 0.08);
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile form improvements */
+@media (max-width: 640px) {
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1536px) {
+  .container-main {
+    max-width: 1400px;
+  }
+
+  .hero-heading {
+    font-size: 88px;
+  }
+
+  .page-heading {
+    font-size: 72px;
+  }
+}
+
+/* Tablet specific */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-heading {
+    font-size: 56px;
+  }
+
+  .page-heading {
+    font-size: 48px;
+  }
+}

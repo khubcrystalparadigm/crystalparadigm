@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="transparent"/>
+  <g>
+    <!-- Nodes -->
+    <circle cx="80" cy="80" r="8" fill="#4237ff" opacity="0.3"/>
+    <circle cx="200" cy="60" r="10" fill="#6a5cff" opacity="0.25"/>
+    <circle cx="320" cy="80" r="7" fill="#4184ff" opacity="0.2"/>
+    <circle cx="120" cy="150" r="9" fill="#4237ff" opacity="0.25"/>
+    <circle cx="280" cy="140" r="8" fill="#6a5cff" opacity="0.2"/>
+    <circle cx="200" cy="180" r="11" fill="#4237ff" opacity="0.3"/>
+    <circle cx="80" cy="220" r="6" fill="#4184ff" opacity="0.15"/>
+    <circle cx="320" cy="220" r="7" fill="#6a5cff" opacity="0.2"/>
+    <circle cx="200" cy="250" r="8" fill="#4237ff" opacity="0.2"/>
+    <!-- Connections -->
+    <line x1="80" y1="80" x2="200" y2="60" stroke="#4237ff" stroke-width="1" opacity="0.15"/>
+    <line x1="200" y1="60" x2="320" y2="80" stroke="#6a5cff" stroke-width="1" opacity="0.1"/>
+    <line x1="80" y1="80" x2="120" y2="150" stroke="#4237ff" stroke-width="1" opacity="0.12"/>
+    <line x1="200" y1="60" x2="200" y2="180" stroke="#6a5cff" stroke-width="1" opacity="0.1"/>
+    <line x1="320" y1="80" x2="280" y2="140" stroke="#4184ff" stroke-width="1" opacity="0.1"/>
+    <line x1="120" y1="150" x2="200" y2="180" stroke="#4237ff" stroke-width="1" opacity="0.15"/>
+    <line x1="280" y1="140" x2="200" y2="180" stroke="#6a5cff" stroke-width="1" opacity="0.12"/>
+    <line x1="120" y1="150" x2="80" y2="220" stroke="#4184ff" stroke-width="1" opacity="0.1"/>
+    <line x1="280" y1="140" x2="320" y2="220" stroke="#4237ff" stroke-width="1" opacity="0.1"/>
+    <line x1="200" y1="180" x2="200" y2="250" stroke="#6a5cff" stroke-width="1" opacity="0.15"/>
+    <line x1="80" y1="220" x2="200" y2="250" stroke="#4184ff" stroke-width="1" opacity="0.1"/>
+    <line x1="320" y1="220" x2="200" y2="250" stroke="#4237ff" stroke-width="1" opacity="0.1"/>
+  </g>
+</svg>
