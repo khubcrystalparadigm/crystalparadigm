@@ -1,0 +1,258 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import Link from "next/link";
+import { BookOpen, ExternalLink, FileText, ArrowLeft } from "lucide-react";
+import { publications } from "@/data/achievements";
+import { Reveal } from "@/components/ui/Reveal";
+import { FilterBar } from "@/components/ui/FilterBar";
+
+const pubStats = [
+  { value: "3", label: "Total Publications", subtext: "Under Review", icon: BookOpen },
+];
+
+export default function PublicationsPage() {
+  // Filter states
+  const [searchQuery, setSearchQuery] = useState("");
+  const [researchArea, setResearchArea] = useState("");
+  const [pubType, setPubType] = useState("");
+  const [year, setYear] = useState("");
+  const [sortBy, setSortBy] = useState("Most Recent");
+
+  // Get unique values for filters
+  const researchAreas = useMemo(() => {
+    const areas = new Set(publications.map(p => p.researchArea).filter(Boolean));
+    return Array.from(areas).map(area => ({ label: area, value: area }));
+  }, []);
+
+  const pubTypes = useMemo(() => {
+    const types = new Set(publications.map(p => p.type).filter(Boolean));
+    return Array.from(types).map(type => ({ label: type, value: type }));
+  }, []);
+
+  const years = useMemo(() => {
+    const yrs = new Set(publications.map(p => p.year).filter(Boolean));
+    return Array.from(yrs).sort().reverse().map(yr => ({ label: yr, value: yr }));
+  }, []);
+
+  // Filter and sort publications
+  const filteredPublications = useMemo(() => {
+    let result = [...publications];
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(p => 
+        p.title.toLowerCase().includes(q) ||
+        p.journal.toLowerCase().includes(q) ||
+        p.authors.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
+      );
+    }
+
+    // Research area filter
+    if (researchArea) {
+      result = result.filter(p => p.researchArea === researchArea);
+    }
+
+    // Publication type filter
+    if (pubType) {
+      result = result.filter(p => p.type === pubType);
+    }
+
+    // Year filter
+    if (year) {
+      result = result.filter(p => p.year === year);
+    }
+
+    // Sorting
+    result.sort((a, b) => {
+      const yearA = parseInt(a.year) || 0;
+      const yearB = parseInt(b.year) || 0;
+      
+      if (sortBy === "Most Recent") {
+        return yearB - yearA;
+      } else {
+        return a.title.localeCompare(b.title); // fallback alphabetical or oldest year
+      }
+    });
+
+    // If oldest, we sort by year ascending
+    if (sortBy === "Oldest") {
+      result.sort((a, b) => (parseInt(a.year) || 0) - (parseInt(b.year) || 0));
+    }
+
+    return result;
+  }, [searchQuery, researchArea, pubType, year, sortBy]);
+
+  // Export as CSV
+  const handleExport = () => {
+    const headers = ["Title", "Journal/Repository", "Year", "Authors", "Type", "Status", "Impact Factor / Posted Date", "Citations", "Research Area"];
+    const rows = filteredPublications.map(p => [
+      `"${p.title.replace(/"/g, '""')}"`,
+      `"${p.journal.replace(/"/g, '""')}"`,
+      p.year,
+      `"${p.authors.replace(/"/g, '""')}"`,
+      p.type,
+      p.status,
+      p.impactFactor,
+      p.citations,
+      p.researchArea
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+    
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `crystal_paradigm_publications_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return (
+    <main className="min-h-screen px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-24 sm:pt-32 pb-12">
+      
+      {/* Back to Achievements link instead of breadcrumbs */}
+      <Reveal>
+        <Link 
+          href="/achievements" 
+          className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors mb-6 group"
+        >
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          Back to Achievements
+        </Link>
+      </Reveal>
+
+      {/* Header Section */}
+      <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-16 mb-16">
+        
+        {/* Left: Title & Subtitle */}
+        <div className="lg:w-1/3">
+          <Reveal delay={0.1}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading text-gray-900 tracking-tight leading-tight mb-6">
+              Publications
+            </h1>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <p className="text-lg text-gray-600 leading-relaxed max-w-md">
+              High-impact research contributions advancing the frontiers of AI-driven materials science.
+            </p>
+          </Reveal>
+        </div>
+
+        {/* Right: Stats Row (only 2 items) */}
+        <div className="lg:w-2/3">
+          <Reveal delay={0.3} className="glass-card rounded-2xl p-6 border border-gray-100 flex justify-around gap-6 shadow-sm max-w-lg lg:ml-auto">
+            {pubStats.map((stat, idx) => (
+              <div key={idx} className="flex flex-col items-center text-center flex-1 min-w-[120px]">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+                  <stat.icon className="w-6 h-6" />
+                </div>
+                <div className="text-3xl font-bold font-heading text-primary mb-1">{stat.value}</div>
+                <div className="text-sm font-bold text-gray-900 mb-1">{stat.label}</div>
+                <div className="text-xs text-gray-500">{stat.subtext}</div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </div>
+
+      {/* Filter Bar */}
+      <Reveal delay={0.4}>
+        <FilterBar 
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          dropdowns={[
+            {
+              placeholder: "All Research Areas",
+              options: researchAreas,
+              selectedValue: researchArea,
+              onChange: setResearchArea
+            },
+            {
+              placeholder: "All Publication Types",
+              options: pubTypes,
+              selectedValue: pubType,
+              onChange: setPubType
+            },
+            {
+              placeholder: "All Years",
+              options: years,
+              selectedValue: year,
+              onChange: setYear
+            }
+          ]}
+          onExport={handleExport}
+          itemLabel="publications"
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+        />
+      </Reveal>
+
+      {/* Publications List */}
+      <div className="flex flex-col gap-6">
+        {filteredPublications.length > 0 ? (
+          filteredPublications.map((pub, idx) => (
+            <Reveal key={pub.title} delay={0.1}>
+              <div className="glass-card rounded-[1.5rem] p-6 sm:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 sm:gap-8 group">
+                
+                {/* Icon */}
+                <div className="flex-shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center text-primary border border-gray-100 group-hover:bg-primary/5 transition-colors">
+                    <BookOpen className="w-8 h-8" />
+                  </div>
+                </div>
+
+                {/* Main Info */}
+                <div className="flex-grow flex flex-col">
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${
+                      pub.status === 'Under Review'
+                        ? 'bg-amber-100 text-amber-700'
+                        : pub.status === 'Preprint' 
+                        ? 'bg-gray-100 text-gray-700' 
+                        : 'bg-green-100 text-green-700'
+                    }`}>
+                      {pub.status}
+                    </span>
+                    <span className="text-xs font-medium text-gray-500">
+                      {pub.type}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-gray-900 mb-4 group-hover:text-primary transition-colors">
+                    {pub.title}
+                  </h3>
+
+                  <div className="text-sm font-medium text-gray-600 mb-6 flex-grow">
+                    <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">
+                      Authors
+                    </div>
+                    <div className="text-gray-800 font-semibold leading-relaxed">{pub.authors}</div>
+                  </div>
+                  
+                  <a href={pub.link} className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-soft transition-colors mt-auto text-sm w-fit">
+                    View Details
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+
+              </div>
+            </Reveal>
+          ))
+        ) : (
+          <Reveal>
+            <div className="text-center py-16 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
+              <p className="text-gray-500 font-medium">No publications found matching the criteria.</p>
+            </div>
+          </Reveal>
+        )}
+      </div>
+      
+    </main>
+  );
+}

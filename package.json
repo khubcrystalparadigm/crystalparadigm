@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.0",
+    "@supabase/supabase-js": "^2.110.0",
     "@tsparticles/react": "^4.0.5",
     "@tsparticles/slim": "^4.0.5",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
+    "firebase-admin": "^14.1.0",
     "framer-motion": "^11.0.0",
     "lenis": "^1.1.0",
     "lucide-react": "^0.400.0",
@@ -21,6 +23,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.51.0",
+    "resend": "^6.16.0",
     "tailwind-merge": "^2.2.0",
     "typescript": "^5.0.0",
     "zod": "^3.22.0"
@@ -30,6 +33,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.0",
+    "dotenv": "^17.4.2",
     "eslint": "^8.0.0",
     "eslint-config-next": "^15.0.0",
     "postcss": "^8.4.0",

@@ -1,5 +1,5 @@
 import { TeamProfiles } from "@/components/team/TeamProfiles";
-import { TeamGrid } from "@/components/team/TeamGrid";
+import { CoreTeam } from "@/components/team/CoreTeam";
 
 export default function TeamPage() {
   return (
@@ -15,7 +15,7 @@ export default function TeamPage() {
         </div>
       </div>
       <TeamProfiles />
-      <TeamGrid />
+      <CoreTeam />
     </section>
   );
 }

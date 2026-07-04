@@ -4,6 +4,7 @@ export const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
   { label: "About", href: "/about" },
+  { label: "Achievements", href: "/achievements" },
 ];
 
 export const footerLinks = {
@@ -23,6 +24,7 @@ export const footerLinks = {
   company: [
     { label: "About Us", href: "/about" },
     { label: "Our Team", href: "/team" },
+    { label: "Achievements", href: "/achievements" },
     { label: "Contact Us", href: "/contact" },
     { label: "Privacy Policy", href: "#" },
   ],

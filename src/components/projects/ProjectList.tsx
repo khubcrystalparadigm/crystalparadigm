@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { projectTabs, projects } from "@/data/projects";
@@ -70,13 +71,13 @@ export function ProjectList() {
                     <p className="text-sm sm:text-base text-text-secondary mb-4 sm:mb-6">
                       {project.description}
                     </p>
-                    <a
-                      href="#"
+                    <Link
+                      href={`/projects/${project.id}`}
                       className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all w-fit"
                     >
                       View Project
                       <ArrowRight className="w-4 h-4" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </motion.div>
