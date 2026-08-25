@@ -33,7 +33,7 @@ export function ContactInfo() {
           Get in Touch
         </h1>
         <p className="body-text mb-8 sm:mb-12">
-          We&apos;d love to hear from you. Reach out for collaborations, partnerships, or any other inquiries.
+          We&apos;d love to hear from you. Reach out for collaborations, partnerships, any other inquiries.
         </p>
 
         <div className="space-y-6 sm:space-y-8">

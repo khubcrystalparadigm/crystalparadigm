@@ -11,7 +11,7 @@ export const missionVisionValues = [
   },
   {
     title: "Our Values",
-    description: "Innovation, collaboration, integrity, and impact.",
+    description: "Innovation, collaboration, integrity and impact.",
     icon: "heart",
   },
 ];

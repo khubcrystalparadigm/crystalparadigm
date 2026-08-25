@@ -1,0 +1,194 @@
+/* Aerospace-materials Scoped Styles */
+
+/* Morphism Variants */
+.aero-glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(66, 55, 255, 0.05);
+}
+
+.aero-glass-dark {
+  background: rgba(15, 20, 45, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Neumorphism (Soft double shadows) */
+.aero-neumorph-inset {
+  background: #f0f2fb;
+  box-shadow: inset 3px 3px 6px #e0e4f5, inset -3px -3px 6px #ffffff;
+}
+
+.aero-neumorph-outset {
+  background: #f4f6fc;
+  box-shadow: 5px 5px 10px #e2e5f3, -5px -5px 10px #ffffff;
+}
+
+.aero-neumorph-card {
+  background: #f8fafc;
+  border-radius: 20px;
+  box-shadow: 8px 8px 16px #e2e8f0, -8px -8px 16px #ffffff;
+}
+
+/* Claymorphism (Inflated look, inner/outer gradients) */
+.aero-clay {
+  background: linear-gradient(135deg, rgba(135, 96, 255, 0.15) 0%, rgba(66, 55, 255, 0.25) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+  box-shadow: 0px 4px 10px rgba(66, 55, 255, 0.12),
+              inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+              inset -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.aero-clay-purple {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0px 6px 14px rgba(124, 58, 237, 0.2),
+              inset 3px 3px 5px rgba(255, 255, 255, 0.5),
+              inset -3px -3px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Liquid Glass (Thick blur, border reflection) */
+.aero-liquid {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 40px -10px rgba(66, 55, 255, 0.2);
+}
+
+/* Soft Frosted Blur */
+.aero-frosted {
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.aero-frosted-dark {
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  background: rgba(7, 11, 36, 0.8);
+}
+
+/* Custom animations and styling for 3D Turbine rotation */
+.turbine-3d-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.turbine-3d-engine {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.turbine-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+/* Turbine layers Z translation */
+.turbine-3d-engine:hover .layer-outer {
+  transform: translateZ(90px);
+}
+
+.turbine-3d-engine:hover .layer-ceramic {
+  transform: translateZ(50px);
+}
+
+.turbine-3d-engine:hover .layer-gradient {
+  transform: translateZ(20px);
+}
+
+.turbine-3d-engine:hover .layer-core {
+  transform: translateZ(-20px);
+}
+
+/* Blade component layer separation on hover */
+.blade-layer {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+.blade-container:hover .blade-layer-tbc {
+  transform: translateY(-25px);
+  filter: drop-shadow(0 15px 15px rgba(135, 96, 255, 0.3));
+}
+
+.blade-container:hover .blade-layer-fgm {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 8px 10px rgba(66, 55, 255, 0.2));
+}
+
+.blade-container:hover .blade-layer-core {
+  transform: translateY(15px);
+  filter: drop-shadow(0 5px 8px rgba(65, 132, 255, 0.15));
+}
+
+/* Exploded state clicked */
+.blade-container.exploded .blade-layer-tbc {
+  transform: translateY(-55px);
+  filter: drop-shadow(0 25px 25px rgba(135, 96, 255, 0.4));
+}
+
+.blade-container.exploded .blade-layer-fgm {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 12px 15px rgba(66, 55, 255, 0.3));
+}
+
+.blade-container.exploded .blade-layer-core {
+  transform: translateY(35px);
+  filter: drop-shadow(0 8px 12px rgba(65, 132, 255, 0.2));
+}
+
+/* Gradient text adjustments */
+.gradient-text-aero {
+  background: linear-gradient(135deg, #4237ff 0%, #8760ff 50%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animation utilities */
+@keyframes breathing-pulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+}
+
+.animate-breath {
+  animation: breathing-pulse 6s ease-in-out infinite;
+}
+
+@keyframes slow-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-slow-rotate {
+  animation: slow-rotate 40s linear infinite;
+}
+
+/* 3D Carousel classes */
+.carousel-3d-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.carousel-3d-item {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  transform-style: preserve-3d;
+}

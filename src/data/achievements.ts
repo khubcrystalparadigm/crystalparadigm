@@ -1,17 +1,47 @@
-import { BookOpen, Shield } from "lucide-react";
+import { Award, BookOpen, Shield } from "lucide-react";
 
 export const stats = [
-  { value: 3, suffix: "", label: "Publications", subtext: "Under Review", icon: BookOpen },
-  { value: 1, suffix: "", label: "Patents", subtext: "Filed", icon: Shield },
+  {
+    value: "1",
+    badge: "Q1-SCI",
+    label: "Publications",
+    subtext: "Published",
+    icon: Award,
+  },
+  {
+    value: "2",
+    label: "Publications",
+    subtext: "Under Review",
+    icon: BookOpen,
+  },
+  {
+    value: "1",
+    label: "Patents",
+    subtext: "Published",
+    icon: Shield,
+  },
 ];
 
 export const publications = [
   {
-    title: "AI-Driven Solid-State Electrolyte Discovery",
-    journal: "Advanced Energy Materials",
+    title: "Physics-Informed Machine Learning for Specific Capacitance Prediction in Supercapacitors using a Curated Experimental Dataset and Composite Synergy Analysis",
+    journal: "Next Materials",
     year: "2026",
-    authors: "Indra Sena Reddy Katta, Sahasra Sama, Santhosh Kumar, Shanmukha Aanand, P. Sai Subodh",
-    description: "Accelerating discovery of next-generation solid-state battery electrolytes using molecular graph networks and active learning loops.",
+    authors: "Shilpa Choudhary, Kasarapu Venkataramana, Sreethi Balasa, Kaushik Pashupathi, S. Pramod Reddy, Akshith Ponugoti.",
+    description: "",
+    link: "https://www.sciencedirect.com/science/article/pii/S294982282601484X",
+    status: "Published",
+    type: "Journal Article",
+    impactFactor: "Q1-SCI",
+    citations: "-",
+    researchArea: "Supercapacitors & AI",
+  },
+  {
+    title: "AI-Driven Solid-State Electrolyte Discovery",
+    journal: "",
+    year: "2026",
+    authors: "Shilpa Choudhary, Kasarapu Venkataramana, Indra Sena Reddy Katta, Sahasra Sama, Santhosh Kumar, Shanmukha Aanand, P. Sai Subodh",
+    description: "",
     link: "#",
     status: "Under Review",
     type: "Journal Article",
@@ -20,24 +50,11 @@ export const publications = [
     researchArea: "Solid State Batteries",
   },
   {
-    title: "AI-Powered Supercapacitor Analysis",
-    journal: "Journal of Power Sources",
-    year: "2026",
-    authors: "Sreethi Balasa, Ponugoti Sai Akshith, Kaushik Pashupathi, Shivaram Pramod Reddy",
-    description: "Generative AI models and high-throughput electrochemical simulations for carbon-electrode supercapacitor optimization.",
-    link: "#",
-    status: "Under Review",
-    type: "Journal Article",
-    impactFactor: "-",
-    citations: "-",
-    researchArea: "Battery Systems",
-  },
-  {
     title: "AI-Based Lithium-Ion Battery Capacity Prediction",
-    journal: "npj Computational Materials",
+    journal: "",
     year: "2026",
-    authors: "Sarde Raghava Manikanta, M.A Raza, A.Ashreta",
-    description: "Predicting degradation pathways and cycle life of lithium-ion battery cells using deep neural network architectures.",
+    authors: "Shilpa Choudhary, Kasarapu Venkataramana,M.A Raza, A.Ashreta,Sarde Raghava Manikanta,",
+    description: "",
     link: "#",
     status: "Under Review",
     type: "Journal Article",
@@ -49,15 +66,15 @@ export const publications = [
 
 export const patents = [
   {
-    status: "Filed",
-    applicationNo: "US2024/0234567",
-    title: "System and Method for Dual-Parameter Decomposition-Based Ionic Conductivity Prediction",
-    filed: "May 10, 2024",
-    inventors: "K. Sharma, R. Patel, A. Verma, S. Iyer",
+    status: "Published",
+    applicationNo: "202641084226",
+    title: "System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction",
+    filed: "2024",
+    inventors: "Shilpa Choudhary, Kasarapu Venkataramana",
     description: "A machine learning based method and system to predict ionic conductivity using dual-parameter decomposition models to bypass expensive DFT simulations.",
-    link: "#",
+    link: "https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationStatus",
     technologyArea: "AI & Materials Informatics",
-    jurisdiction: "United States",
+    jurisdiction: "India",
   }
 ];
 

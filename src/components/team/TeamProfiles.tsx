@@ -29,9 +29,6 @@ export function TeamProfiles() {
           {/* Details Content */}
           <div className="flex-1 text-left space-y-4">
             <div>
-              <span className="inline-block px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full uppercase mb-3">
-                Leadership
-              </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-text-primary">
                 Mr. Neil Gogte
               </h2>
@@ -41,18 +38,11 @@ export function TeamProfiles() {
             </div>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              Mr. Neil Gogte is a distinguished technologist, academic leader, and visionary educationist. He completed his Bachelor of Engineering in Electronics & Communication from <strong className="font-semibold text-text-primary">Osmania University</strong> in 1985 and later pursued his Master’s in Computer Science from <strong className="font-semibold text-text-primary">IIT Mumbai</strong> in 1987.
+              Distinguished technologist, academic leader and visionary educator with a <strong className="font-semibold text-text-primary">B.E. in Electronics & Communication</strong> from <strong className="font-semibold text-text-primary">Osmania University (1985)</strong> and <strong className="font-semibold text-text-primary">M.Tech in Computer Science</strong> from <strong className="font-semibold text-text-primary">IIT Mumbai (1987)</strong>.
             </p>
 
-            {/* Quote Block */}
-            <div className="pl-4 border-l-4 border-emerald-500 bg-background-soft/60 py-3 pr-4 rounded-r-xl">
-              <p className="text-sm sm:text-base text-text-secondary italic font-medium leading-relaxed">
-                &ldquo;Starting his career with CMC Ltd. and Sun Microsystems in the USA, he played a pivotal role in developing critical ERP interfaces. His strong technical background, industry exposure, and leadership experience helped him build a clear vision for modern engineering education.&rdquo;
-              </p>
-            </div>
-
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              As the main leadership personality of the organization, Mr. Neil Gogte continues to guide the growth and development of premier institutions in Hyderabad, including Keshav Memorial Institute of Technology, Neil Gogte Institute of Technology, Keshav Memorial Engineering College, and Keshav Memorial College of Engineering. Under his leadership, these institutions focus on academic excellence, innovation, practical learning, and preparing students to become skilled professionals in engineering and technology.
+              He began his career at <strong className="font-semibold text-text-primary">CMC Ltd.</strong> and <strong className="font-semibold text-text-primary">Sun Microsystems, USA</strong>, working on critical ERP interfaces. Today, he leads the growth of premier engineering institutions in Hyderabad, driving <strong className="font-semibold text-text-primary">academic excellence, innovation, practical learning and industry-ready education</strong>.
             </p>
           </div>
         </motion.div>
@@ -68,31 +58,61 @@ export function TeamProfiles() {
           {/* Details Content (Desktop: Left, Mobile: Stacks bottom so we use order-2 lg:order-1) */}
           <div className="flex-1 text-left space-y-4 order-2 lg:order-1">
             <div>
-              <span className="inline-block px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full uppercase mb-3">
-                Tech Lead
-              </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-text-primary">
                 Dr. Shilpa Choudhary
               </h2>
               <p className="text-sm sm:text-base font-medium text-primary">
-                Tech Lead
+                Principal & Head – Research & Development
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              Senior technologist and researcher driving real-world impact in cybersecurity, GenAI, and emerging technologies. Led government and industry-funded R&D, with publications and a US patent, and a strong passion for mentoring future engineers.
+              Dr. Shilpa Choudhary is the <strong className="font-semibold text-text-primary">Principal and Head of Research & Development</strong> at Crystal Paradigm, with over <strong className="font-semibold text-text-primary">18 years of experience</strong> in academia, research, innovation and leadership. Her expertise spans <strong className="font-semibold text-text-primary">Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, NLP and Materials Science</strong>.
             </p>
 
-            {/* Social Link (LinkedIn Only) */}
-            <div className="pt-2">
+            <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
+              She completed a Post-Doctoral Research Fellowship at the <strong className="font-semibold text-text-primary">Singapore Institute of Technology</strong> and is currently pursuing another at <strong className="font-semibold text-text-primary">NKUST, Taiwan</strong>. With <strong className="font-semibold text-text-primary">100+ research publications</strong>, multiple granted Indian and international patents and 10+ academic books, she was recognized among the <strong className="font-semibold text-text-primary">Stanford University – Elsevier Top 2% Scientists Worldwide (2025)</strong>.
+            </p>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border/50">
+              {[
+                { label: "Experience", value: "18+ Years" },
+                { label: "Publications", value: "100+" },
+                { label: "Citations", value: "1800+" },
+                { label: "h-index", value: "22" }
+              ].map((stat) => (
+                <div key={stat.label} className="text-left">
+                  <p className="text-lg sm:text-xl font-bold font-heading text-primary">{stat.value}</p>
+                  <p className="text-[10px] sm:text-xs text-text-secondary uppercase tracking-wider">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <div className="pt-2 flex gap-3">
               <a
                 href="https://www.linkedin.com/in/dr-shilpa-choudhary-a8b3696a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border text-text-secondary hover:text-primary hover:border-primary/30 transition-all duration-200 shadow-sm"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border hover:bg-gray-50 transition-all duration-200 shadow-sm"
                 aria-label="LinkedIn Profile"
               >
-                <Linkedin className="w-5 h-5" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0A66C2" className="w-5 h-5">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a
+                href="https://www.scopus.com/authid/detail.uri?authorId=57209414479"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border hover:bg-gray-50 transition-all duration-200 shadow-sm"
+                aria-label="Scopus Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5">
+                  <rect width="24" height="24" rx="4" fill="#F36D00"/>
+                  <text x="12" y="16.5" fill="white" fontSize="13" fontWeight="bold" fontFamily="sans-serif" textAnchor="middle">SC</text>
+                </svg>
               </a>
             </div>
           </div>
@@ -109,7 +129,7 @@ export function TeamProfiles() {
           </div>
         </motion.div>
 
-        {/* Card 3: Placeholder Team Member */}
+        {/* Card 3: Dr. Kasarapu Venkataramana */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -119,52 +139,69 @@ export function TeamProfiles() {
         >
           {/* Portrait Container */}
           <div className="flex-shrink-0 relative w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-full p-2 bg-gradient-to-tr from-primary/10 via-primary-glow to-violet-glow flex items-center justify-center">
-            <div className="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-md bg-indigo-50/50 flex items-center justify-center">
-              <svg className="w-20 h-20 text-primary/20 fill-current" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-              </svg>
+            <div className="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-md">
+              <img
+                src="/images/team/Kasarapu_Venkataramana.jpg"
+                alt="Dr. Kasarapu Venkataramana"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
 
           {/* Details Content */}
           <div className="flex-1 text-left space-y-4">
             <div>
-              <span className="inline-block px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-wider text-primary bg-primary/5 border border-primary/20 rounded-full uppercase mb-3">
-                Research / Team
-              </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-text-primary">
-                Team Member Name
+                Dr. Kasarapu Venkataramana
               </h2>
               <p className="text-sm sm:text-base font-medium text-primary">
-                Role / Title
+                Research Scientist
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              This is a placeholder bio for the team member. You can edit this text later with their specific accomplishments, background, research interests, and academic achievements.
+              Dr. Kasarapu Venkataramana is a <strong className="font-semibold text-text-primary">Research Scientist</strong> at Crystal Paradigm with over 12 years of experience in advanced functional materials. He holds an <strong className="font-semibold text-text-primary">M.Sc. and Ph.D. in Physics from Osmania University</strong> and previously served as a <strong className="font-semibold text-text-primary">Research Associate at CSIR-IICT, Hyderabad</strong>. His research focuses on <strong className="font-semibold text-text-primary">energy storage and conversion, functional ceramics, protective coatings and AI-assisted materials discovery</strong>. In 2024, he was awarded <strong className="font-semibold text-text-primary">Associate Fellow of the Telangana Academy of Sciences</strong>.
             </p>
 
-            {/* Quote Block */}
-            <div className="pl-4 border-l-4 border-primary bg-background-soft/60 py-3 pr-4 rounded-r-xl">
-              <p className="text-sm sm:text-base text-text-secondary italic font-medium leading-relaxed">
-                &ldquo;Placeholder quote or research philosophy highlighting this team member's academic focus.&rdquo;
-              </p>
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border/50">
+              {[
+                { label: "Experience", value: "12+ Years" },
+                { label: "Publications", value: "40" },
+                { label: "Citations", value: "600+" },
+                { label: "h-index", value: "14" }
+              ].map((stat) => (
+                <div key={stat.label} className="text-left">
+                  <p className="text-lg sm:text-xl font-bold font-heading text-primary">{stat.value}</p>
+                  <p className="text-[10px] sm:text-xs text-text-secondary uppercase tracking-wider">{stat.label}</p>
+                </div>
+              ))}
             </div>
 
-            <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              You can add more details here about their specific duties, past projects, or academic history when you update the page with their final details.
-            </p>
-
-            {/* Social Link (LinkedIn Only) */}
-            <div className="pt-2">
+            {/* Social Links */}
+            <div className="pt-2 flex gap-3">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/dr-kasarapu-venkataramana-8a22b5217/?isSelfProfile=false"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border text-text-secondary hover:text-primary hover:border-primary/30 transition-all duration-200 shadow-sm"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border hover:bg-gray-50 transition-all duration-200 shadow-sm"
                 aria-label="LinkedIn Profile"
               >
-                <Linkedin className="w-5 h-5" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0A66C2" className="w-5 h-5">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a
+                href="https://www.scopus.com/authid/detail.uri?authorId=57193835850"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-border hover:bg-gray-50 transition-all duration-200 shadow-sm"
+                aria-label="Scopus Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5">
+                  <rect width="24" height="24" rx="4" fill="#F36D00"/>
+                  <text x="12" y="16.5" fill="white" fontSize="13" fontWeight="bold" fontFamily="sans-serif" textAnchor="middle">SC</text>
+                </svg>
               </a>
             </div>
           </div>

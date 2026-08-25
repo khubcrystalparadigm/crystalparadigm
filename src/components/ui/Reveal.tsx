@@ -22,10 +22,10 @@ export function Reveal({
   once = true,
 }: RevealProps) {
   const directions = {
-    up: { y: 36, x: 0 },
-    down: { y: -36, x: 0 },
-    left: { y: 0, x: 36 },
-    right: { y: 0, x: -36 },
+    up: { y: 32, x: 0 },
+    down: { y: -32, x: 0 },
+    left: { y: 0, x: 32 },
+    right: { y: 0, x: -32 },
   };
 
   return (
@@ -34,7 +34,7 @@ export function Reveal({
       initial={{
         opacity: 0,
         ...directions[direction],
-        filter: "blur(10px)",
+        filter: "blur(6px)",
       }}
       whileInView={{
         opacity: 1,
@@ -42,7 +42,7 @@ export function Reveal({
         x: 0,
         filter: "blur(0px)",
       }}
-      viewport={{ once, margin: "-80px" }}
+      viewport={{ once, margin: "-50px" }}
       transition={{
         duration,
         delay,

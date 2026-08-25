@@ -1,16 +1,31 @@
 "use client";
 
+import { useEffect } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowRight, Shield, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Shield, Calendar, Globe } from "lucide-react";
 import { patents } from "@/data/achievements";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function PatentsSection() {
+  // Handle hash scrolling on load
+  useEffect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.substring(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
+    }
+  }, []);
+
   return (
     <section className="py-12 sm:py-16">
       <div className="glass-card rounded-[2rem] p-8 sm:p-12 border border-gray-100">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-12">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
           <Reveal className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
               <Shield className="w-7 h-7" />
@@ -20,45 +35,55 @@ export function PatentsSection() {
               <p className="text-sm sm:text-base text-gray-500">Innovations protected for a sustainable future.</p>
             </div>
           </Reveal>
-          
-          <Reveal delay={0.1}>
-            <Link 
-              href="/achievements/patents" 
-              className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-soft transition-colors group"
-            >
-              View All Patents
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Reveal>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+        {/* Patent cards — each card has an image beside it */}
+        <div className="flex flex-col gap-6">
           {patents.map((patent, idx) => (
-            <Reveal key={idx} delay={0.2 + idx * 0.1} className="w-full md:max-w-md">
-              <motion.div 
-                className="h-full flex flex-col p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow group text-left"
-                whileHover={{ y: -4 }}
+            <Reveal key={idx} delay={0.15 + idx * 0.1}>
+              <div 
+                id={patent.technologyArea ? 'patent-' + patent.technologyArea.toLowerCase().replace(/[^a-z0-9]+/g, '-') : undefined}
+                className="scroll-mt-32 rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow bg-white group min-h-[220px] flex flex-col justify-between"
               >
-                <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold mb-6 w-fit ${
-                  patent.status === 'Pending' || patent.status === 'Filed'
-                    ? 'bg-amber-50 text-amber-600' 
-                    : 'bg-green-50 text-green-600'
-                }`}>
-                  {patent.status}
-                </div>
-                
-                <h3 className="text-lg font-bold text-gray-900 mb-6 leading-snug group-hover:text-primary transition-colors flex-grow">
-                  {patent.title}
-                </h3>
-                
-                <a 
-                  href={patent.link}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors mt-auto pt-4 border-t border-gray-50"
+
+                {/* Main Card Content */}
+                <motion.div
+                  className="p-6 sm:p-8 flex flex-col justify-between h-full flex-grow min-h-[220px]"
+                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
                 >
-                  View Details
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </motion.div>
+                  <div>
+                    {/* Status & Application Number */}
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100/80 text-emerald-700 border border-emerald-200/60">
+                        {patent.status}
+                      </span>
+                      {patent.applicationNo && (
+                        <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full border border-gray-200">
+                          Application Number: {patent.applicationNo}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-gray-900 leading-snug group-hover:text-primary transition-colors">
+                      {patent.title}
+                    </h3>
+                  </div>
+
+                  {/* View Details Link */}
+                  <a
+                    href={patent.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-soft transition-colors text-sm pt-6 w-fit"
+                  >
+                    View Details
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </motion.div>
+
+              </div>
             </Reveal>
           ))}
         </div>
@@ -66,3 +91,4 @@ export function PatentsSection() {
     </section>
   );
 }
+

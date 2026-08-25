@@ -1,5 +1,5 @@
 import { TeamProfiles } from "@/components/team/TeamProfiles";
-import { CoreTeam } from "@/components/team/CoreTeam";
+import { TeamGrid } from "@/components/team/TeamGrid";
 
 export default function TeamPage() {
   return (
@@ -9,13 +9,13 @@ export default function TeamPage() {
           <div>
             <h1 className="page-heading mb-4 sm:mb-6">Our Team</h1>
             <p className="body-text max-w-md">
-              A diverse group of scientists, engineers, and researchers united by a common mission.
+              A diverse group of scientists, engineers and researchers united by a common mission.
             </p>
           </div>
         </div>
       </div>
       <TeamProfiles />
-      <CoreTeam />
+      <TeamGrid />
     </section>
   );
 }

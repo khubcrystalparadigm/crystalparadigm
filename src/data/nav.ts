@@ -1,32 +1,25 @@
 export const navItems = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/team" },
   { label: "Research", href: "/research" },
-  { label: "Projects", href: "/projects" },
-  { label: "Team", href: "/team" },
-  { label: "About", href: "/about" },
-  { label: "Achievements", href: "/achievements" },
+  { label: "Achievement", href: "/achievements" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = {
   research: [
     { label: "All", href: "/research" },
-    { label: "Lithium Ion Battery", href: "/research" },
-    { label: "Solid State Battery", href: "/research" },
-    { label: "Magnetic Hyperthermia", href: "/research" },
-    { label: "Super Capacitors", href: "/research" },
+    { label: "Lithium Ion Battery", href: "/research/lithium-ion" },
+    { label: "Solid State Battery", href: "/research/solid-state" },
+    { label: "Magnetic Materials", href: "/research/magnetic-hyperthermia" },
+    { label: "Super Capacitors", href: "/research/supercapacitors" },
   ],
-  projects: [
-    { label: "All Projects", href: "/projects" },
-    { label: "Ongoing", href: "/projects" },
-    { label: "Completed", href: "/projects" },
-  ],
+  projects: [],
   resources: [],
   company: [
-    { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/team" },
+    { label: "About Us", href: "/team" },
     { label: "Achievements", href: "/achievements" },
     { label: "Contact Us", href: "/contact" },
-    { label: "Privacy Policy", href: "#" },
   ],
 };
 

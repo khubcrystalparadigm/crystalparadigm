@@ -1,0 +1,31 @@
+# Tasks
+
+- [x] **Step 1: Global Integration & Metadata**
+  - [x] Modify `layout.tsx` metadata description & keywords
+  - [x] Modify `ResearchWorkflow.tsx` homepage capability badge (🛩️ Aerospace Materials)
+  - [x] Modify `AboutHero.tsx` with about paragraph
+  - [x] Modify `research.ts` with revised aerospace card text
+- [x] **Step 2: Create Base Route & Styles**
+  - [x] Create `src/data/aerospaceData.ts`
+  - [x] Create `src/app/research/aerospace-materials/aerospace.css`
+  - [x] Create `src/app/research/aerospace-materials/page.tsx`
+  - [x] Modify `src/app/research/[slug]/page.tsx` to add redirect/guard
+- [x] **Step 3: Build Aerospace Specific Components**
+  - [x] Create `TurbineEngine.tsx` (Interactive 3D rotating/exploded turbine)
+  - [x] Create `AeroHero.tsx` (Hero layout)
+  - [x] Create `AeroOverview.tsx` (Section 2 - Overview)
+  - [x] Create `EngineeringChallenge.tsx` (Section 3 - 3 cards)
+  - [x] Create `AIWorkflow.tsx` (Section 4 - Interactive pipeline nodes)
+  - [x] Create `MaterialArchitecture.tsx` (Section 5 - Interactive blade layers)
+  - [x] Create `SimulationValidation.tsx` (Section 6 - Thermal Simulation)
+  - [x] Create `KeyResults.tsx` (Section 7 - KPI counters)
+  - [x] Create `TechStack.tsx` (Section 8 - Chips)
+  - [x] Create `ResearchGallery.tsx` (Section 9 - 3D Carousel & Lightbox)
+  - [x] Create `FutureApplications.tsx` (Section 10 - Application panels)
+  - [x] Create `AeroContact.tsx` (Section 11 - CTA with blurred turbine back)
+  - [x] Create page effects (`CursorGlow.tsx`, `ScrollProgress.tsx`, `AeroBackground.tsx`)
+- [x] **Step 4: Verification & Walkthrough**
+  - [x] Run `npm run build` and check for type safety/compilation errors
+  - [x] Run `npm run lint`
+  - [x] Manual browser check of animations and responsiveness
+  - [x] Create `walkthrough.md` with walkthrough notes

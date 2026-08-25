@@ -4,6 +4,8 @@ import "@/lib/env"; // Trigger env validation on load
 import { db } from "@/lib/firebase";
 import { sanitizeString } from "@/lib/utils/sanitize";
 
+export const dynamic = "force-dynamic";
+
 // Schema for AI job validation
 const jobSchema = z.object({
   userId: z.string().max(100).optional(),

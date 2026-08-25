@@ -25,7 +25,7 @@ export function ResearchHero() {
               <span className="gradient-text">AI</span>
             </h1>
             <p className="body-text max-w-lg">
-              We leverage AI and high-performance computing to solve complex materials challenges.
+              We leverage AI and high-performance computing to solve complex material challenges.
             </p>
           </motion.div>
 

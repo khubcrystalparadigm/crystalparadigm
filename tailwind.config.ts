@@ -40,7 +40,7 @@ const config: Config = {
         "button-glow": "0 4px 20px rgba(66, 55, 255, 0.3)",
       },
       animation: {
-        "float": "float 6s ease-in-out infinite",
+        "float": "float 8s ease-in-out infinite",
         "pulse-glow": "pulse-glow 4s ease-in-out infinite",
         "orbit": "orbit 20s linear infinite",
         "orbit-reverse": "orbit-reverse 25s linear infinite",

@@ -1,17 +1,13 @@
 import { HomeHero } from "@/components/home/HomeHero";
-import { ResearchWorkflow } from "@/components/home/ResearchWorkflow";
-import { ResearchPillars } from "@/components/home/ResearchPillars";
-import { AchievementsGlance } from "@/components/home/AchievementsGlance";
-import { ResearchHighlights } from "@/components/home/ResearchHighlights";
+import { MaterialsDecisionsSection } from "@/components/home/MaterialsDecisionsSection";
+import { HomeContactCTA } from "@/components/home/HomeContactCTA";
 
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ResearchWorkflow />
-      <ResearchPillars />
-      <AchievementsGlance />
-      <ResearchHighlights />
+      <MaterialsDecisionsSection />
+      <HomeContactCTA />
     </>
   );
 }

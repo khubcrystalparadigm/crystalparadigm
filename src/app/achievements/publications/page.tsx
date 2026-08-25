@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, FileText, ArrowLeft } from "lucide-react";
+import { motion } from "framer-motion";
+import { BookOpen, ExternalLink, Award, ArrowLeft } from "lucide-react";
 import { publications } from "@/data/achievements";
 import { Reveal } from "@/components/ui/Reveal";
 import { FilterBar } from "@/components/ui/FilterBar";
 
 const pubStats = [
-  { value: "3", label: "Total Publications", subtext: "Under Review", icon: BookOpen },
+  { value: "1", badge: "Q1-SCI", label: "Published", subtext: "Next Materials", icon: Award },
+  { value: "2", badge: null, label: "Under Review", subtext: "In peer-review process", icon: BookOpen },
 ];
 
 export default function PublicationsPage() {
@@ -18,6 +20,19 @@ export default function PublicationsPage() {
   const [pubType, setPubType] = useState("");
   const [year, setYear] = useState("");
   const [sortBy, setSortBy] = useState("Most Recent");
+
+  // Handle hash scrolling on load
+  useEffect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.substring(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
+    }
+  }, []);
 
   // Get unique values for filters
   const researchAreas = useMemo(() => {
@@ -144,61 +159,46 @@ export default function PublicationsPage() {
           </Reveal>
         </div>
 
-        {/* Right: Stats Row (only 2 items) */}
-        <div className="lg:w-2/3">
-          <Reveal delay={0.3} className="glass-card rounded-2xl p-6 border border-gray-100 flex justify-around gap-6 shadow-sm max-w-lg lg:ml-auto">
-            {pubStats.map((stat, idx) => (
-              <div key={idx} className="flex flex-col items-center text-center flex-1 min-w-[120px]">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
-                  <stat.icon className="w-6 h-6" />
-                </div>
-                <div className="text-3xl font-bold font-heading text-primary mb-1">{stat.value}</div>
-                <div className="text-sm font-bold text-gray-900 mb-1">{stat.label}</div>
-                <div className="text-xs text-gray-500">{stat.subtext}</div>
+        {/* Right: Two stat cards matching AchievementsHero style */}
+        <div className="lg:w-2/3 grid grid-cols-2 gap-3 sm:gap-5 w-full">
+          {pubStats.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 + idx * 0.12, duration: 0.5 }}
+              className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-indigo-50 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-all duration-300 group relative overflow-hidden"
+            >
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-50/80 flex items-center justify-center text-primary mb-3 sm:mb-5 group-hover:scale-105 transition-transform duration-300">
+                <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
               </div>
-            ))}
-          </Reveal>
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+                <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-primary leading-none">
+                  {stat.value}
+                </span>
+                {stat.badge && (
+                  <span className="bg-primary text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 rounded-md shadow-xs">
+                    {stat.badge}
+                  </span>
+                )}
+              </div>
+              <div className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">{stat.label}</div>
+              <div className="text-[10px] sm:text-xs text-slate-400 font-medium">{stat.subtext}</div>
+            </motion.div>
+          ))}
         </div>
       </div>
 
-      {/* Filter Bar */}
-      <Reveal delay={0.4}>
-        <FilterBar 
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          dropdowns={[
-            {
-              placeholder: "All Research Areas",
-              options: researchAreas,
-              selectedValue: researchArea,
-              onChange: setResearchArea
-            },
-            {
-              placeholder: "All Publication Types",
-              options: pubTypes,
-              selectedValue: pubType,
-              onChange: setPubType
-            },
-            {
-              placeholder: "All Years",
-              options: years,
-              selectedValue: year,
-              onChange: setYear
-            }
-          ]}
-          onExport={handleExport}
-          itemLabel="publications"
-          sortBy={sortBy}
-          onSortByChange={setSortBy}
-        />
-      </Reveal>
 
       {/* Publications List */}
       <div className="flex flex-col gap-6">
         {filteredPublications.length > 0 ? (
           filteredPublications.map((pub, idx) => (
             <Reveal key={pub.title} delay={0.1}>
-              <div className="glass-card rounded-[1.5rem] p-6 sm:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 sm:gap-8 group">
+              <div 
+                id={pub.researchArea ? pub.researchArea.toLowerCase().replace(/[^a-z0-9]+/g, '-') : undefined}
+                className="glass-card scroll-mt-32 rounded-[1.5rem] p-6 sm:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 sm:gap-8 group"
+              >
                 
                 {/* Icon */}
                 <div className="flex-shrink-0">
@@ -210,17 +210,17 @@ export default function PublicationsPage() {
                 {/* Main Info */}
                 <div className="flex-grow flex flex-col">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-purple-100/80 text-purple-700 border border-purple-200/60">
+                      {pub.type}
+                    </span>
                     <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${
                       pub.status === 'Under Review'
-                        ? 'bg-amber-100 text-amber-700'
-                        : pub.status === 'Preprint' 
-                        ? 'bg-gray-100 text-gray-700' 
-                        : 'bg-green-100 text-green-700'
+                        ? 'bg-amber-100/80 text-amber-700 border border-amber-200/60'
+                        : pub.status === 'Preprint'
+                        ? 'bg-gray-100 text-gray-700 border border-gray-200'
+                        : 'bg-emerald-100/80 text-emerald-700 border border-emerald-200/60'
                     }`}>
                       {pub.status}
-                    </span>
-                    <span className="text-xs font-medium text-gray-500">
-                      {pub.type}
                     </span>
                   </div>
                   
@@ -228,17 +228,25 @@ export default function PublicationsPage() {
                     {pub.title}
                   </h3>
 
-                  <div className="text-sm font-medium text-gray-600 mb-6 flex-grow">
+                  <div className="text-sm font-medium text-gray-600 flex-grow">
                     <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">
                       Authors
                     </div>
                     <div className="text-gray-800 font-semibold leading-relaxed">{pub.authors}</div>
                   </div>
-                  
-                  <a href={pub.link} className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-soft transition-colors mt-auto text-sm w-fit">
-                    View Details
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+
+                  {/* Learn More Button — only for Published papers */}
+                  {pub.status === "Published" && pub.link && pub.link !== "#" && (
+                    <a
+                      href={pub.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group/link"
+                    >
+                      Learn More
+                      <ExternalLink className="w-4 h-4 group-hover/link:translate-x-0.5 transition-transform" />
+                    </a>
+                  )}
                 </div>
 
               </div>

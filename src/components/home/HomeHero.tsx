@@ -5,13 +5,28 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { smoothEase } from "@/lib/utils";
 
+const HEADING_LINE_1 = ["AI", "DRIVEN"];
+const HEADING_LINE_2 = ["MATERIAL", "DISCOVERY"];
+
+const SUBTITLE_SEGMENTS = [
+  { text: "A ", highlight: false },
+  { text: "physics-informed AI framework", highlight: true },
+  { text: " for reliable ", highlight: false },
+  { text: "screening, discovery and optimization", highlight: true },
+  { text: " of next-generation materials.", highlight: false },
+];
+
 export function HomeHero() {
   const heroRef = useRef<HTMLDivElement>(null);
+
+  const headingCharCount =
+    HEADING_LINE_1.join(" ").length + 1 + HEADING_LINE_2.join(" ").length;
+  const subtitleDelay = headingCharCount * 0.035 + 0.15;
 
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[100dvh] flex items-center overflow-hidden pt-20 sm:pt-24 lg:pt-28"
+      className="relative min-h-[100dvh] flex items-center overflow-hidden pt-4 sm:pt-6 lg:pt-8"
     >
       {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none">
@@ -25,50 +40,105 @@ export function HomeHero() {
           <motion.div
             className="w-full flex flex-col items-center"
           >
-            <motion.p
-              className="label-text mb-4 sm:mb-6"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: smoothEase }}
+            <h1
+              className="hero-heading mb-4 sm:mb-6 flex flex-col items-center gap-4"
+              aria-label="AI DRIVEN MATERIAL DISCOVERY"
             >
-              AI + MATERIALS SCIENCE
-            </motion.p>
+              <span className="flex items-baseline gap-[0.22em]">
+                {HEADING_LINE_1.map((word, wi) => {
+                  const charOffset =
+                    HEADING_LINE_1.slice(0, wi).join(" ").length + (wi > 0 ? 1 : 0);
+                  return (
+                    <span key={wi} className="inline-flex overflow-hidden">
+                      {word.split("").map((char, ci) => {
+                        const globalIdx = charOffset + ci;
+                        return (
+                          <span key={ci} className="inline-block overflow-hidden">
+                            <motion.span
+                              className="inline-block"
+                              initial={{ y: 60, opacity: 0 }}
+                              animate={{ y: 0, opacity: 1 }}
+                              transition={{
+                                duration: 0.35,
+                                delay: globalIdx * 0.035,
+                                ease: [0.175, 0.885, 0.32, 1.1],
+                              }}
+                            >
+                              {char}
+                            </motion.span>
+                          </span>
+                        );
+                      })}
+                    </span>
+                  );
+                })}
+              </span>
 
-            <h1 className="hero-heading mb-4 sm:mb-6 flex flex-wrap justify-center gap-x-3 gap-y-1">
-              {["AI-Driven", "Materials", "for", "the", "Energy", "Future"].map((word, i) => (
-                <motion.span
-                  key={i}
-                  className={word === "Energy" || word === "Future" ? "gradient-text" : ""}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: i * 0.15, ease: smoothEase }}
-                >
-                  {word}
-                </motion.span>
-              ))}
+              <span className="flex items-baseline gap-[0.22em]">
+                {HEADING_LINE_2.map((word, wi) => {
+                  const line1Len = HEADING_LINE_1.join(" ").length + 1;
+                  const charOffset =
+                    line1Len +
+                    HEADING_LINE_2.slice(0, wi).join(" ").length +
+                    (wi > 0 ? 1 : 0);
+                  return (
+                    <span key={wi} className="inline-flex overflow-hidden">
+                      {word.split("").map((char, ci) => {
+                        const globalIdx = charOffset + ci;
+                        return (
+                          <span key={ci} className="inline-block overflow-hidden">
+                            <motion.span
+                              className="inline-block gradient-text"
+                              initial={{ y: 60, opacity: 0 }}
+                              animate={{ y: 0, opacity: 1 }}
+                              transition={{
+                                duration: 0.35,
+                                delay: globalIdx * 0.035,
+                                ease: [0.175, 0.885, 0.32, 1.1],
+                              }}
+                            >
+                              {char}
+                            </motion.span>
+                          </span>
+                        );
+                      })}
+                    </span>
+                  );
+                })}
+              </span>
             </h1>
 
             <motion.p
-              className="body-text mb-6 sm:mb-8 max-w-lg"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 6 * 0.15 + 0.1, ease: smoothEase }}
+              className="body-text mb-6 sm:mb-8 max-w-2xl text-balance text-base sm:text-lg leading-relaxed"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: subtitleDelay, ease: smoothEase }}
             >
-              We use artificial intelligence and first-principles modeling to design
-              advanced materials for next-generation batteries.
+              {SUBTITLE_SEGMENTS.map((segment, index) => (
+                <motion.span
+                  key={index}
+                  className={segment.highlight ? "gradient-text-shimmer font-medium" : ""}
+                  initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.6,
+                    delay: subtitleDelay + index * 0.12,
+                    ease: smoothEase,
+                  }}
+                >
+                  {segment.text}
+                </motion.span>
+              ))}
             </motion.p>
 
             <motion.div
               className="flex flex-wrap justify-center gap-3 sm:gap-4"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: smoothEase }}
+              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, delay: subtitleDelay + 0.55, ease: smoothEase }}
             >
               <Button href="/research" variant="primary">
                 Explore Research
-              </Button>
-              <Button href="/projects" variant="secondary" external>
-                View Projects
               </Button>
             </motion.div>
           </motion.div>

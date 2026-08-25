@@ -2,34 +2,74 @@ export const researchTabs = [
   "All",
   "Lithium Ion Battery",
   "Solid State Battery",
-  "Magnetic Hyperthermia",
+  "Magnetic Materials",
   "Super Capacitors",
+  "Advanced Materials",
 ];
 
-export const researchCards = [
+export interface ResearchCard {
+  id: number;
+  title: string;
+  category: string;
+  image: string;
+  href: string;
+  description?: string;
+  /* Aerospace-specific premium card fields */
+  isPremiumCard?: boolean;
+  badgeLabel?: string;
+  badgeIcon?: string;
+  subtitle?: string;
+  bodyText?: string;
+  ctaLabel?: string;
+}
+
+export const researchCards: ResearchCard[] = [
   {
     id: 1,
     title: "Lithium Ion Battery",
     category: "Lithium Ion Battery",
     image: "/images/lithium-ion-battery.png",
+    href: "/research/lithium-ion/",
+    description: "AI-driven discovery framework for next-generation lithium-ion battery materials.",
   },
   {
     id: 2,
     title: "Solid State Battery",
     category: "Solid State Battery",
     image: "/images/solid-state-batteries.png",
+    href: "/research/solid-state/",
+    description: "Discovering solid state electrolytes for safe and high energy perfomance.",
   },
   {
     id: 3,
-    title: "Magnetic Hyperthermia",
-    category: "Magnetic Hyperthermia",
+    title: "Magnetic Materials",
+    category: "Magnetic Materials",
     image: "/images/magnetic-hyperthermia.png",
+    href: "/research/magnetic-hyperthermia/",
+    description: "Designing and analyzing functional magnetic materials using AI and simulation for targeted, efficient applications.",
   },
   {
     id: 4,
-    title: "Super Capacitors",
+    title: "Supercapacitors",
     category: "Super Capacitors",
     image: "/images/supercapacitors.png",
+    href: "/research/supercapacitors/",
+    description: "Next-generation energy storage designed to maximize power delivery and accelerate charge times.",
+  },
+  {
+    id: 5,
+    title: "Aerospace Materials",
+    category: "Advanced Materials",
+    image: "/images/aerospace-turbine.png",
+    href: "/research/advanced-materials/",
+    description: "AI-driven discovery of novel material architectures.",
+    /* Premium card config */
+    isPremiumCard: true,
+    badgeLabel: "ADVANCED MATERIALS",
+    badgeIcon: "Atom",
+    subtitle: "AI-Driven Discovery of Next-Generation Materials",
+    bodyText: "Engineering novel aerospace materials for extreme performance using AI.",
+    ctaLabel: "Explore Research",
   },
 ];
 
@@ -42,6 +82,5 @@ export const researchStats = [
 
 export const computationalFeatures = [
   "GPU-accelerated workflows",
-  "Quantum mechanical accuracy",
-  "Scalable high-throughput computing",
+  "Nvidia A100, H200 GPU-accelerated workflows",
 ];

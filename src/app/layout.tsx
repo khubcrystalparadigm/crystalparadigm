@@ -20,9 +20,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Crystal Paradigm | AI-Driven Materials Research",
+  title: "CrystalParadigm | AI-Driven Materials Research",
   description:
-    "Crystal Paradigm is an AI + materials science research organization working at the intersection of artificial intelligence, machine learning, and battery materials.",
+    "CrystalParadigm is an AI + materials science research organization working at the intersection of artificial intelligence, machine learning and advanced materials â€” from batteries to aerospace.",
   keywords: [
     "AI",
     "materials science",
@@ -30,6 +30,11 @@ export const metadata: Metadata = {
     "machine learning",
     "computational chemistry",
     "lithium-ion batteries",
+    "aerospace materials",
+    "high-entropy alloys",
+    "thermal barrier coatings",
+    "functionally graded materials",
+    "turbine blade materials",
   ],
 };
 

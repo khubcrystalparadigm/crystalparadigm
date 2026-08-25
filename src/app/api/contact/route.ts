@@ -6,14 +6,39 @@ import { resend } from "@/lib/resend";
 import { renderContactEmailHtml, renderUserConfirmationEmailHtml } from "@/emails/ContactEmail";
 import { sanitizeString } from "@/lib/utils/sanitize";
 
+export const dynamic = "force-dynamic";
+
 // Schema for contact form validation
 const contactSchema = z.object({
-  name: z.string().min(1, "Name is required").max(100, "Name is too long"),
+  name: z
+    .string()
+    .transform((val) => val.trim())
+    .pipe(
+      z
+        .string()
+        .min(2, "Name must be at least 2 characters")
+        .max(100, "Name must not exceed 100 characters")
+        .refine(
+          (val) => /[a-zA-Z\u00C0-\u024F]/.test(val),
+          "Name must contain letters and cannot consist of only numbers or symbols"
+        )
+    ),
   email: z.string().email("Invalid email address"),
-  collaboration_type: z.string().min(1, "Collaboration type is required").max(100, "Type is too long"),
-  organization: z.string().min(1, "Organization is required").max(100, "Organization is too long"),
+  collaboration_type: z.string().min(1, "Inquiry type is required").max(150, "Type is too long"),
+  organization: z
+    .string()
+    .transform((val) => val.trim())
+    .pipe(
+      z
+        .string()
+        .min(1, "Organization is required")
+        .max(100, "Organization is too long")
+        .refine(
+          (val) => /^[a-zA-Z0-9\s.\-&',]+$/.test(val),
+          "Organization name cannot contain special characters"
+        )
+    ),
   message: z.string().min(1, "Message is required").max(5000, "Message is too long"),
-  is_not_robot: z.boolean().refine((val) => val === true, "Verification is required"),
 });
 
 export async function POST(req: Request) {

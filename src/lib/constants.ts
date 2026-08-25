@@ -1,4 +1,4 @@
-export const SITE_NAME = "Crystal Paradigm";
+export const SITE_NAME = "CrystalParadigm";
 export const SITE_TAGLINE = "AI-driven materials research for a sustainable energy future";
 
 export const BREAKPOINTS = {

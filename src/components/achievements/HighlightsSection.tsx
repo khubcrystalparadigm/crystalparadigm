@@ -18,8 +18,8 @@ export function HighlightsSection() {
               </div>
               <h3 className="text-xl font-bold font-heading text-gray-900">Talks & Presentations</h3>
             </div>
-            <p className="text-sm text-gray-500 mb-4 pl-13">Sharing knowledge worldwide.</p>
-            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-13">
+            <p className="text-sm text-gray-500 mb-4 pl-12">Sharing knowledge worldwide.</p>
+            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-12">
               View All Talks
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -48,8 +48,8 @@ export function HighlightsSection() {
               </div>
               <h3 className="text-xl font-bold font-heading text-gray-900">Awards & Recognition</h3>
             </div>
-            <p className="text-sm text-gray-500 mb-4 pl-13">Honors that motivate our journey.</p>
-            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-13">
+            <p className="text-sm text-gray-500 mb-4 pl-12">Honors that motivate our journey.</p>
+            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-12">
               View All Awards
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -78,8 +78,8 @@ export function HighlightsSection() {
               </div>
               <h3 className="text-xl font-bold font-heading text-gray-900">Media & Features</h3>
             </div>
-            <p className="text-sm text-gray-500 mb-4 pl-13">In the news.</p>
-            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-13">
+            <p className="text-sm text-gray-500 mb-4 pl-12">In the news.</p>
+            <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-soft transition-colors group pl-12">
               View All Media
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </a>

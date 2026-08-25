@@ -1,11 +1,12 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Linkedin, Instagram, Mail, Mail as MailIcon, ExternalLink } from "lucide-react";
 import { footerLinks, socialLinks } from "@/data/nav";
 
-const iconMap: Record<string, React.ReactNode> = {
+const iconMap: Record<string, ReactNode> = {
   linkedin: <Linkedin className="w-5 h-5" />,
   instagram: <Instagram className="w-5 h-5" />,
   mail: <Mail className="w-5 h-5" />,
@@ -26,24 +27,18 @@ export function Footer() {
           {/* Brand Section */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-3">
-              <div
-                className="relative w-10 h-10 sm:w-12 sm:h-12 overflow-hidden flex-shrink-0"
-                style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}
-              >
+              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden flex-shrink-0 border border-primary/20 bg-white">
                 <Image
                   src="/images/logo.png"
-                  alt="Crystal Paradigm Logo"
+                  alt="CrystalParadigm Logo"
                   fill
-                  className="object-cover"
+                  className="object-cover rounded-full"
                 />
               </div>
               <span className="font-heading font-bold text-base sm:text-lg text-slate-800">
-                CRYSTAL PARADIGM
+                CRYSTALPARADIGM
               </span>
             </Link>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              AI-driven materials research for a sustainable energy future.
-            </p>
 
             {/* Socials */}
             <div>
@@ -142,9 +137,6 @@ export function Footer() {
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-sm text-slate-400">
             © {new Date().getFullYear()} Crystal Paradigm. All rights reserved.
-          </p>
-          <p className="text-xs text-slate-400">
-            Built with AI · Materials Science · Innovation
           </p>
         </div>
       </div>
