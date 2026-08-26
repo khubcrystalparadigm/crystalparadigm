@@ -14,7 +14,7 @@ export const magneticHyperthermiaData = {
       objective: "Predicting SAR and recommending magnetic nanoparticle materials for hyperthermia treatment of cancer.",
       aiMethods: ["Recommendation", "Optimization", "TabPFN"],
       progress: 75,
-      status: "Active",
+      status: "Completed",
       findings: "",
       image: "/images/magnetic-hyperthermia-project.png",
       imageBg: "#0a0a0a"

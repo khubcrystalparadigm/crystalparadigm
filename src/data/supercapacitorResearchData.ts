@@ -13,7 +13,7 @@ export const supercapacitorResearchData = {
       objective: "AI guided capacitance prediction model through physics-informed machine learning for composite materials.",
       aiMethods: ["Machine Learning"],
       progress: 80,
-      status: "Active",
+      status: "Completed",
       findings: "Physics-informed feature engineering",
       image: "/images/supercapacitor-project.png",
       imageBg: "#ebebeb",

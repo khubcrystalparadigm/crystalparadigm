@@ -6,6 +6,11 @@ import { supercapacitorResearchData } from "@/data/supercapacitorResearchData";
 export function SCMaterialArchitecture() {
   const { domains } = supercapacitorResearchData;
 
+  const statusClasses: Record<string, string> = {
+    Active: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    Completed: "bg-blue-50 text-blue-700 border border-blue-200",
+  };
+
   return (
     <section id="domains" className="py-12 sm:py-16 relative z-10 bg-slate-50/50 border-y border-slate-200/30 scroll-mt-24">
       <div className="container-main section-padding">
@@ -70,8 +75,8 @@ export function SCMaterialArchitecture() {
                 <div className="flex items-center justify-between mt-6 pt-6 border-t border-slate-100">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Status:</span>
-                    <span className="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
-                      Ongoing
+                    <span className={`text-xs font-semibold px-3 py-1 rounded-full ${statusClasses[domain.status] ?? "bg-slate-100 text-slate-600 border border-slate-200"}`}>
+                      {domain.status}
                     </span>
                   </div>
                 </div>
