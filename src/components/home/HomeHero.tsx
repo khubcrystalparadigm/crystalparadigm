@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { smoothEase } from "@/lib/utils";
 
-const HEADING_LINE_1 = ["AI", "DRIVEN"];
+const HEADING_LINE_1 = ["AI-DRIVEN"];
 const HEADING_LINE_2 = ["MATERIAL", "DISCOVERY"];
 
 const SUBTITLE_SEGMENTS = [
