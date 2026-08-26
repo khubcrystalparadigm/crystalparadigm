@@ -1,5 +1,5 @@
 "use client";
-
+// This component is a client-side component because it uses framer-motion for animations and interactivity.
 import { motion } from "framer-motion";
 import { stats } from "@/data/achievements";
 import { Reveal } from "@/components/ui/Reveal";
