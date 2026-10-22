@@ -20,7 +20,7 @@ export function TeamProfiles() {
             <div className="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-md">
               <img
                 src="/images/team/neil_gogte.png"
-                alt="Mr. Neil Gogte"
+                alt="Prof. Neil Gogte"
                 className="w-full h-full object-cover object-center"
               />
             </div>
@@ -29,20 +29,27 @@ export function TeamProfiles() {
           {/* Details Content */}
           <div className="flex-1 text-left space-y-4">
             <div>
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-primary/70 mb-1">
+                Leadership
+              </p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-text-primary">
-                Mr. Neil Gogte
+                Prof. Neil Gogte
               </h2>
-              <p className="text-sm sm:text-base font-medium text-primary">
-                Founder & Chairman
+              <p className="text-sm sm:text-base font-semibold uppercase tracking-wider text-primary">
+                Founder & Chairman of K-Hub
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              Distinguished technologist, academic leader and visionary educator with a <strong className="font-semibold text-text-primary">B.E. in Electronics & Communication</strong> from <strong className="font-semibold text-text-primary">Osmania University (1985)</strong> and <strong className="font-semibold text-text-primary">M.Tech in Computer Science</strong> from <strong className="font-semibold text-text-primary">IIT Mumbai (1987)</strong>.
+              Neil Gogte graduated in Bachelors of Engineering with Electronics & Communication from <strong className="font-semibold text-text-primary">Osmania University in 1985</strong>, and pursued his Masters in Computer Science from <strong className="font-semibold text-text-primary">IIT Mumbai in 1987</strong>.
             </p>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              He began his career at <strong className="font-semibold text-text-primary">CMC Ltd.</strong> and <strong className="font-semibold text-text-primary">Sun Microsystems, USA</strong>, working on critical ERP interfaces. Today, he leads the growth of premier engineering institutions in Hyderabad, driving <strong className="font-semibold text-text-primary">academic excellence, innovation, practical learning and industry-ready education</strong>.
+              Starting his career with <strong className="font-semibold text-text-primary">CMC Ltd.</strong> and <strong className="font-semibold text-text-primary">Sun Microsystems in the USA</strong>, he played a pivotal role in developing critical ERP interfaces.
+            </p>
+
+            <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
+              Currently, Prof. Gogte serves as the Founder and Chairman of three premier engineering institutes in Hyderabad: <strong className="font-semibold text-text-primary">Keshav Memorial Institute of Technology</strong>, <strong className="font-semibold text-text-primary">Neil Gogte Institute of Technology</strong>, and <strong className="font-semibold text-text-primary">Keshav Memorial Engineering College</strong>.
             </p>
           </div>
         </motion.div>
@@ -71,7 +78,7 @@ export function TeamProfiles() {
             </p>
 
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-normal">
-              She completed a Post-Doctoral Research Fellowship at the <strong className="font-semibold text-text-primary">Singapore Institute of Technology</strong> and is currently pursuing another at <strong className="font-semibold text-text-primary">NKUST, Taiwan</strong>. With <strong className="font-semibold text-text-primary">100+ research publications</strong>, multiple granted Indian and international patents and 10+ academic books, she was recognized among the <strong className="font-semibold text-text-primary">Stanford University – Elsevier Top 2% Scientists Worldwide (2025)</strong>.
+              She completed a Post-Doctoral Research Fellowship at the <strong className="font-semibold text-text-primary">Singapore Institute of Technology</strong> and is currently pursuing another at <strong className="font-semibold text-text-primary">NKUST, Taiwan</strong>. With <strong className="font-semibold text-text-primary">100+ research publications</strong>, multiple granted Indian and international patents and 10+ academic books, she was recognized among the <strong className="font-semibold text-text-primary">Stanford University – Elsevier Top 2% Scientists Worldwide (2025,2026)</strong>.
             </p>
 
             {/* Stats Grid */}

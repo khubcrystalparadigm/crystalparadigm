@@ -2,14 +2,14 @@ import { Award, BookOpen, Shield } from "lucide-react";
 
 export const stats = [
   {
-    value: "1",
+    value: "2",
     badge: "Q1-SCI",
     label: "Publications",
     subtext: "Published",
     icon: Award,
   },
   {
-    value: "2",
+    value: "4",
     label: "Publications",
     subtext: "Under Review",
     icon: BookOpen,
@@ -35,6 +35,19 @@ export const publications = [
     impactFactor: "Q1-SCI",
     citations: "-",
     researchArea: "Supercapacitors & AI",
+  },
+  {
+    title: "Temperature-driven evolution of medium entropy alloy\u2013oxide hybrids toward high-performance water splitting",
+    journal: "",
+    year: "2026",
+    authors: "",
+    description: "",
+    link: "https://www.sciencedirect.com/science/article/abs/pii/S0925838826059220",
+    status: "Published",
+    type: "Journal Article",
+    impactFactor: "Q1-SCI",
+    citations: "-",
+    researchArea: "Advanced Materials",
   },
   {
     title: "AI-Driven Solid-State Electrolyte Discovery",

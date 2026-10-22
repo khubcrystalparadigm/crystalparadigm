@@ -74,9 +74,11 @@ export function AchievementsHero() {
                 <div className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5 line-clamp-1">
                   {stat.label}
                 </div>
-                <div className="text-[10px] sm:text-xs text-slate-400 font-medium line-clamp-1">
-                  {stat.subtext}
-                </div>
+                {stat.subtext && (
+                  <div className="text-[10px] sm:text-xs text-slate-400 font-medium line-clamp-1">
+                    {stat.subtext}
+                  </div>
+                )}
               </motion.div>
             );
           })}

@@ -9,8 +9,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { FilterBar } from "@/components/ui/FilterBar";
 
 const pubStats = [
-  { value: "1", badge: "Q1-SCI", label: "Published", subtext: "Next Materials", icon: Award },
-  { value: "2", badge: null, label: "Under Review", subtext: "In peer-review process", icon: BookOpen },
+  { value: "2", badge: "Q1-SCI", label: "Publications", subtext: "", icon: Award },
+  { value: "4", badge: null, label: "Under Review", subtext: "In peer-review process", icon: BookOpen },
 ];
 
 export default function PublicationsPage() {
@@ -183,7 +183,7 @@ export default function PublicationsPage() {
                 )}
               </div>
               <div className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">{stat.label}</div>
-              <div className="text-[10px] sm:text-xs text-slate-400 font-medium">{stat.subtext}</div>
+              {stat.subtext && <div className="text-[10px] sm:text-xs text-slate-400 font-medium">{stat.subtext}</div>}
             </motion.div>
           ))}
         </div>
@@ -228,12 +228,14 @@ export default function PublicationsPage() {
                     {pub.title}
                   </h3>
 
-                  <div className="text-sm font-medium text-gray-600 flex-grow">
-                    <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">
-                      Authors
+                  {pub.authors && (
+                    <div className="text-sm font-medium text-gray-600 flex-grow">
+                      <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">
+                        Authors
+                      </div>
+                      <div className="text-gray-800 font-semibold leading-relaxed">{pub.authors}</div>
                     </div>
-                    <div className="text-gray-800 font-semibold leading-relaxed">{pub.authors}</div>
-                  </div>
+                  )}
 
                   {/* Learn More Button — only for Published papers */}
                   {pub.status === "Published" && pub.link && pub.link !== "#" && (

@@ -26,7 +26,7 @@ export function PublicationsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const displayPublications = publications.slice(0, 3);
+  const displayPublications = publications.slice(0, 4);
   const totalCards = displayPublications.length;
   const anglePerCard = 360 / totalCards; // 120°
   const radius = 220;
@@ -184,10 +184,12 @@ export function PublicationsSection() {
                   </h3>
 
                   {/* Authors */}
-                  <p className="text-[10px] sm:text-xs text-slate-500 mb-2.5 font-normal leading-relaxed">
-                    <strong className="font-semibold text-slate-700">Authors: </strong>
-                    {pub.authors}
-                  </p>
+                  {pub.authors && (
+                    <p className="text-[10px] sm:text-xs text-slate-500 mb-2.5 font-normal leading-relaxed">
+                      <strong className="font-semibold text-slate-700">Authors: </strong>
+                      {pub.authors}
+                    </p>
+                  )}
 
                   {/* Learn More Button — only for Published papers */}
                   {pub.status === "Published" && pub.link && pub.link !== "#" && (
