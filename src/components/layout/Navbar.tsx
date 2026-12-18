@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Atom, Zap, Magnet, Battery, Plane, FlaskConical, Award, BookOpen, FileText } from "lucide-react";
+import { Menu, X, ChevronDown, Atom, Zap, Magnet, Battery, Plane, FlaskConical, Sun, Award, BookOpen, FileText } from "lucide-react";
 import { navItems } from "@/data/nav";
 import { cn } from "@/lib/utils";
 
@@ -49,6 +49,14 @@ const researchDropdown = [
     desc: "High-performance aerospace materials",
     color: "from-rose-500/20 to-pink-500/20",
     iconColor: "text-rose-600",
+  },
+  {
+    label: "Solar Cells",
+    href: "/research/solar-cells",
+    icon: Sun,
+    desc: "Next-gen tandem photovoltaics",
+    color: "from-yellow-500/20 to-amber-500/20",
+    iconColor: "text-yellow-600",
   },
 ];
 

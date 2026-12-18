@@ -11,6 +11,7 @@ import { ArrowRight, Plane, Atom } from "lucide-react";
 function StandardCard({ card, index = 0 }: { card: ResearchCard; index?: number }) {
   const isSupercapacitor = card.id === 4;
   const isMagneticMaterials = card.id === 3;
+  const isSolarCells = card.id === 6;
 
   return (
     <motion.div
@@ -43,8 +44,9 @@ function StandardCard({ card, index = 0 }: { card: ResearchCard; index?: number 
           <motion.img
             src={card.image}
             alt={card.title}
-            className={`w-full h-full ${card.id === 1 || isSupercapacitor || isMagneticMaterials ? 'object-contain' : 'object-cover'} ${isMagneticMaterials ? '-translate-x-4 sm:-translate-x-6 scale-95' : ''}`}
-            whileHover={{ scale: 1.04 }}
+            className={`w-full h-full ${card.id === 1 || isSupercapacitor || isMagneticMaterials || isSolarCells ? 'object-contain' : 'object-cover'} ${isMagneticMaterials ? '-translate-x-4 sm:-translate-x-6 scale-95' : ''}`}
+            initial={{ scale: isSolarCells ? 1.15 : 1 }}
+            whileHover={{ scale: isSolarCells ? 1.2 : 1.04 }}
             transition={{ duration: 0.4 }}
             loading="lazy"
           />
@@ -65,7 +67,7 @@ function AerospaceCard({ card, index = 0 }: { card: ResearchCard; index?: number
       exit={{ opacity: 0, y: 20 }}
       viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.65, delay: (index % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group sm:col-span-2 w-full max-w-2xl mx-auto relative overflow-hidden rounded-card bg-white border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover"
+      className="group relative overflow-hidden rounded-card bg-white border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover"
     >
       <Link href={card.href || "#"} className="block h-full">
         <div className="grid sm:grid-cols-2 gap-0 h-full items-stretch">
